@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОГЭ Тренажёр для Лизы (Расширенный): Infinitive, Gerund, Word Order &amp; For/Since</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --error: #dc2626;
+            --error-bg: #fee2e2;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 28px 32px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+        }
+
+        header h1 {
+            font-size: 1.55rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.98rem;
+            opacity: 0.92;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--card);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+            min-width: 170px;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .section {
+            display: none;
+            background: var(--card);
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .rule-box {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .rule-box strong {
+            color: #1e40af;
+        }
+
+        .rule-box ul {
+            margin-left: 20px;
+            margin-top: 6px;
+        }
+
+        .task-item {
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .task-item.correct {
+            background-color: var(--success-bg);
+            border-color: var(--success);
+        }
+
+        .task-item.incorrect {
+            background-color: var(--error-bg);
+            border-color: var(--error);
+        }
+
+        .sentence {
+            font-size: 1.06rem;
+            font-weight: 500;
+        }
+
+        select, input[type="text"] {
+            padding: 6px 10px;
+            font-size: 1rem;
+            border: 2px solid #94a3b8;
+            border-radius: 8px;
+            background: white;
+            color: var(--text);
+            font-weight: 600;
+            margin: 0 4px;
+            outline: none;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        input[type="text"] {
+            width: 195px;
+        }
+
+        input[type="text"].full-line {
+            width: 100%;
+            margin: 10px 0 0 0;
+            font-weight: 500;
+        }
+
+        .err-quote {
+            display: block;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-top: 6px;
+            color: #991b1b;
+            font-weight: 600;
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .feedback {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        .task-item.correct .feedback {
+            display: block;
+            color: #15803d;
+        }
+
+        .task-item.incorrect .feedback {
+            display: block;
+            color: #b91c1c;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-check {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-check:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-reset {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+
+        .btn-reset:hover {
+            background: #cbd5e1;
+        }
+
+        .score-badge {
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            margin-left: auto;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .section { padding: 18px; }
+            input[type="text"] { width: 150px; }
+            input[type="text"].full-line { width: 100%; }
+            .score-badge { margin-left: 0; width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ОГЭ Тренажёр для Лизы: Полный курс по монологу</h1>
+        <p>Инфинитив и герундий, правило вежливости («...и я»), предлоги <em>for / since</em> и исправление ошибок из записи.</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(1)">1. Инфинитив vs Герундий</button>
+        <button class="tab-btn" onclick="switchTab(2)">2. Правило «...и я»</button>
+        <button class="tab-btn" onclick="switchTab(3)">3. For vs Since</button>
+        <button class="tab-btn" onclick="switchTab(4)">4. Подстановка вручную</button>
+        <button class="tab-btn" onclick="switchTab(5)">5. Охота на ошибки (ОГЭ)</button>
+    </div>
+
+    <!-- УПРАЖНЕНИЕ 1 -->
+    <div id="tab-1" class="section active">
+        <div class="rule-box">
+            <strong>Памятка для Лизы:</strong>
+            <ul>
+                <li><strong>Цель («зачем?»):</strong> ставим <code>to + глагол</code> → <em>need friends <strong>to support</strong> them</em>.</li>
+                <li><strong>После глагола <code>enjoy</code> («нравится делать»):</strong> всегда ставим <code>-ing</code> → <em>I enjoy <strong>going</strong> / <strong>talking</strong></em>.</li>
+                <li><strong>После предлога <code>for</code>:</strong> только форма с окончанием <code>-ing</code> → <em>for <strong>going</strong> for a walk</em>.</li>
+            </ul>
+        </div>
+        <div id="ex1-list"></div>
+        <div class="controls">
+            <button class="btn btn-check" onclick="checkEx1()">Проверить ответы</button>
+            <button class="btn btn-reset" onclick="resetEx1()">Сбросить</button>
+            <div class="score-badge" id="score-1">Результат: 0 / 10</div>
+        </div>
+    </div>
+
+    <!-- УПРАЖНЕНИЕ 2 -->
+    <div id="tab-2" class="section">
+        <div class="rule-box">
+            <strong>Правило английской вежливости:</strong>
+            <ul>
+                <li>Себя (<code>I</code> или <code>me</code>) всегда ставим <strong>на последнее место</strong>!</li>
+                <li>Если это <strong>подлежащее</strong> (кто делает действие? — перед глаголом), используем <strong><code>... and I</code></strong> (<em>My friend and I have known...</em>).</li>
+                <li>Если это <strong>дополнение</strong> (кого? кому? с кем? — после глагола или предлога), используем <strong><code>... and me</code></strong> (<em>with my friend and me</em>).</li>
+            </ul>
+        </div>
+        <div id="ex2-list"></div>
+        <div class="controls">
+            <button class="btn btn-check" onclick="checkEx2()">Проверить ответы</button>
+            <button class="btn btn-reset" onclick="resetEx2()">Сбросить</button>
+            <div class="score-badge" id="score-2">Результат: 0 / 8</div>
+        </div>
+    </div>
+
+    <!-- УПРАЖНЕНИЕ 3 -->
+    <div id="tab-3" class="section">
+        <div class="rule-box">
+            <strong>Present Perfect: предлоги <code>for</code> и <code>since</code>:</strong>
+            <ul>
+                <li><strong><code>for</code> («в течение»):</strong> ставится перед <strong>отрезком времени</strong> (сколько длится?) → <em><strong>for</strong> almost nine years, <strong>for</strong> a long time</em>.</li>
+                <li><strong><code>since</code> («с тех пор как»):</strong> ставится перед <strong>точкой отсчёта в прошлом</strong> (когда началось?) → <em><strong>since</strong> the first grade, <strong>since</strong> 2017</em>.</li>
+            </ul>
+        </div>
+        <div id="ex3-list"></div>
+        <div class="controls">
+            <button class="btn btn-check" onclick="checkEx3()">Проверить ответы</button>
+            <button class="btn btn-reset" onclick="resetEx3()">Сбросить</button>
+            <div class="score-badge" id="score-3">Результат: 0 / 8</div>
+        </div>
+    </div>
+
+    <!-- УПРАЖНЕНИЕ 4 -->
+    <div id="tab-4" class="section">
+        <div class="rule-box">
+            <strong>Тренировка до автоматизма (ручной ввод):</strong>
+            <ul>
+                <li>Впиши правильную форму слова из скобок или правильный порядок местоимений.</li>
+                <li>Обращай внимание на сигнальные слова: <code>need friends ...</code> (цель → <code>to + V</code>), <code>enjoy ...</code> (герундий → <code>V-ing</code>), <code>since / for</code> (длительность).</li>
+            </ul>
+        </div>
+        <div id="ex4-list"></div>
+        <div class="controls">
+            <button class="btn btn-check" onclick="checkEx4()">Проверить ответы</button>
+            <button class="btn btn-reset" onclick="resetEx4()">Сбросить</button>
+            <div class="score-badge" id="score-4">Результат: 0 / 10</div>
+        </div>
+    </div>
+
+    <!-- УПРАЖНЕНИЕ 5 -->
+    <div id="tab-5" class="section">
+        <div class="rule-box">
+            <strong>Охота на ошибки (по реальным фразам из монолога Лизы):</strong>
+            <ul>
+                <li>В каждом предложении есть грамматические или лексические ошибки из аудиозаписи.</li>
+                <li>Напечатай <strong>полное исправленное предложение</strong> с заглавной буквы и точкой в конце.</li>
+            </ul>
+        </div>
+        <div id="ex5-list"></div>
+        <div class="controls">
+            <button class="btn btn-check" onclick="checkEx5()">Проверить предложения</button>
+            <button class="btn btn-reset" onclick="resetEx5()">Сбросить</button>
+            <div class="score-badge" id="score-5">Результат: 0 / 6</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ex1Data = [
+        {
+            before: "1. I think people need friends",
+            options: ["for support", "to support", "supporting"],
+            answer: "to support",
+            after: "them in difficult situations.",
+            explanation: "Цель («нужны друзья, чтобы поддерживать») выражается инфинитивом с частицей to: to support."
+        },
+        {
+            before: "2. Friends are important because they help us",
+            options: ["to laugh", "for laugh", "laughing"],
+            answer: "to laugh",
+            after: "together and forget about problems.",
+            explanation: "После глагола help используется инфинитив (to laugh или laugh без to), но не конструкция с for."
+        },
+        {
+            before: "3. Also, people need friends",
+            options: ["for go walk", "to go for a walk", "go walking"],
+            answer: "to go for a walk",
+            after: "together after school.",
+            explanation: "Цель («зачем нужны друзья?») → инфинитив to go + устойчивое выражение for a walk."
+        },
+        {
+            before: "4. To be honest, I enjoy",
+            options: ["go", "to go", "going"],
+            answer: "going",
+            after: "to the cinema with my best friend.",
+            explanation: "После глагола enjoy всегда ставится герундий (глагол с окончанием -ing) → going."
+        },
+        {
+            before: "5. At weekends, we enjoy",
+            options: ["talking a lot", "a lot of talk", "to talk a lot"],
+            answer: "talking a lot",
+            after: "about films and school life.",
+            explanation: "После enjoy нужен герундий (talking), а наречие a lot ставится после глагола."
+        },
+        {
+            before: "6. My best friend and I enjoy",
+            options: ["spend", "spending", "to spend"],
+            answer: "spending",
+            after: "our free time together.",
+            explanation: "Глагол enjoy требует после себя герундия (-ing) → spending."
+        },
+        {
+            before: "7. Teenagers need good friends",
+            options: ["for share", "sharing", "to share"],
+            answer: "to share",
+            after: "their secrets and hobbies.",
+            explanation: "Инфинитив цели (зачем нужны друзья? — чтобы делиться секретами) → to share."
+        },
+        {
+            before: "8. Parks are great places for",
+            options: ["going for a walk", "go walk", "to go walk"],
+            answer: "going for a walk",
+            after: "together with friends.",
+            explanation: "После предлога for глагол всегда получает окончание -ing → going for a walk."
+        },
+        {
+            before: "9. I really enjoy",
+            options: ["laugh", "to laugh", "laughing"],
+            answer: "laughing",
+            after: "at funny jokes with my classmate.",
+            explanation: "После enjoy всегда используем герундий (-ing) → laughing."
+        },
+        {
+            before: "10. In fact, people need friends",
+            options: ["to feel", "for feel", "feeling"],
+            answer: "to feel",
+            after: "happy and supported.",
+            explanation: "Для выражения цели («чтобы чувствовать себя счастливыми») нужен инфинитив to feel."
+        }
+    ];
+
+    const ex2Data = [
+        {
+            before: "1. In fact,",
+            options: ["me and my friend", "my friend and I", "I and my friend"],
+            answer: "my friend and I",
+            after: "have known each other for almost nine years.",
+            explanation: "Это подлежащее (кто знакомы? — мой друг и я). Себя ставим на второе место и используем форму I."
+        },
+        {
+            before: "2.",
+            options: ["My best friend and I", "Me and my best friend", "I and my best friend"],
+            answer: "My best friend and I",
+            after: "went to the same school in the first grade.",
+            explanation: "Подлежащее перед глаголом went → My best friend and I («я» на последнем месте)."
+        },
+        {
+            before: "3. This photo shows",
+            options: ["I and my friends", "my friends and me", "me and my friends"],
+            answer: "my friends and me",
+            after: "at the cinema last Saturday.",
+            explanation: "После глагола shows (показывает кого?) нужно объектное местоимение me на последнем месте: my friends and me."
+        },
+        {
+            before: "4. Usually,",
+            options: ["my friends and I", "me and my friends", "I and my friends"],
+            answer: "my friends and I",
+            after: "enjoy going for a walk in the park.",
+            explanation: "Подлежащее перед глаголом enjoy → My friends and I."
+        },
+        {
+            before: "5. Our teacher always supports",
+            options: ["me and my friend", "my friend and I", "my friend and me"],
+            answer: "my friend and me",
+            after: "in difficult situations.",
+            explanation: "После глагола supports (поддерживает кого?) ставим объектное местоимение me на второе место: my friend and me."
+        },
+        {
+            before: "6. Both",
+            options: ["my classmate and I", "me and my classmate", "I and my classmate"],
+            answer: "my classmate and I",
+            after: "like talking a lot after lessons.",
+            explanation: "Подлежащее перед глаголом like → my classmate and I."
+        },
+        {
+            before: "7. It is very interesting for",
+            options: ["I and my friends", "my friends and me", "me and my friends"],
+            answer: "my friends and me",
+            after: "to spend time together.",
+            explanation: "После предлога for (для кого?) используется форма me на последнем месте: my friends and me."
+        },
+        {
+            before: "8. Honestly,",
+            options: ["Kate and I", "me and Kate", "I and Kate"],
+            answer: "Kate and I",
+            after: "have been best friends since the first grade.",
+            explanation: "Подлежащее перед глаголом have been → Kate and I."
+        }
+    ];
+
+    const ex3Data = [
+        {
+            before: "1. In fact, my friend and I have known each other",
+            options: ["for", "since"],
+            answer: "for",
+            after: "almost nine years.",
+            explanation: "«Почти девять лет» — это отрезок времени (сколько?), поэтому ставим предлог for."
+        },
+        {
+            before: "2. We have known each other",
+            options: ["for", "since"],
+            answer: "since",
+            after: "the first grade.",
+            explanation: "«Первый класс» — это конкретная точка отсчёта в прошлом (с какого момента?), поэтому нужен предлог since."
+        },
+        {
+            before: "3. My best friend has lived in Obninsk",
+            options: ["for", "since"],
+            answer: "since",
+            after: "2018.",
+            explanation: "2018 год — конкретный момент начала действия → since."
+        },
+        {
+            before: "4. We have studied in the same class",
+            options: ["for", "since"],
+            answer: "for",
+            after: "eight years.",
+            explanation: "«Восемь лет» — период времени → for."
+        },
+        {
+            before: "5. I haven't seen my classmate",
+            options: ["for", "since"],
+            answer: "since",
+            after: "last Friday.",
+            explanation: "«С прошлой пятницы» — точка отсчёта в прошлом → since."
+        },
+        {
+            before: "6. My friend and I have been in the school basketball team",
+            options: ["for", "since"],
+            answer: "for",
+            after: "three months.",
+            explanation: "«Три месяца» — отрезок времени → for."
+        },
+        {
+            before: "7. They have been close friends",
+            options: ["for", "since"],
+            answer: "since",
+            after: "their childhood.",
+            explanation: "«С детства» — начальный момент в прошлом → since."
+        },
+        {
+            before: "8. We have talked on the phone",
+            options: ["for", "since"],
+            answer: "for",
+            after: "half an hour already.",
+            explanation: "«Полчаса» — длительность действия → for."
+        }
+    ];
+
+    const ex4Data = [
+        {
+            before: "1. I think people need friends",
+            hint: "(support)",
+            after: "them in difficult situations.",
+            answers: ["to support"],
+            explanation: "Цель («зачем нужны друзья?») → инфинитив to support."
+        },
+        {
+            before: "2. Good friends help us",
+            hint: "(laugh)",
+            after: "together when we feel sad.",
+            answers: ["to laugh", "laugh"],
+            explanation: "После help ставится инфинитив to laugh (или laugh)."
+        },
+        {
+            before: "3. Also, people need friends",
+            hint: "(go)",
+            after: "for a walk together.",
+            answers: ["to go"],
+            explanation: "Инфинитив цели → to go (в составе выражения to go for a walk)."
+        },
+        {
+            before: "4. In fact,",
+            hint: "(я и мой друг)",
+            after: "have known each other for almost nine years.",
+            answers: ["my friend and i"],
+            explanation: "Подлежащее, себя ставим на последнее место → my friend and I."
+        },
+        {
+            before: "5. We have known each other",
+            hint: "(for / since)",
+            after: "the first grade.",
+            answers: ["since"],
+            explanation: "Точка отсчёта в прошлом («с первого класса») → предлог since."
+        },
+        {
+            before: "6. We have been friends",
+            hint: "(for / since)",
+            after: "almost nine years.",
+            answers: ["for"],
+            explanation: "Отрезок времени («почти девять лет») → предлог for."
+        },
+        {
+            before: "7. To be honest, I enjoy",
+            hint: "(go)",
+            after: "to the cinema with my best friend.",
+            answers: ["going"],
+            explanation: "После глагола enjoy всегда используется герундий (-ing) → going."
+        },
+        {
+            before: "8. My friend and I enjoy",
+            hint: "(talk)",
+            after: "a lot about our future plans.",
+            answers: ["talking"],
+            explanation: "После enjoy ставим герундий (-ing) → talking."
+        },
+        {
+            before: "9. Usually,",
+            hint: "(я и мои друзья)",
+            after: "spend weekends together.",
+            answers: ["my friends and i"],
+            explanation: "Подлежащее в начале предложения, «я» на последнем месте → my friends and I."
+        },
+        {
+            before: "10. Parks are wonderful places for",
+            hint: "(walk)",
+            after: "together with friends.",
+            answers: ["walking"],
+            explanation: "После предлога for глагол всегда пишется с окончанием -ing → walking."
+        }
+    ];
+
+    const ex5Data = [
+        {
+            prompt: "1. Исправь инфинитив цели и согласование местоимений:",
+            wrong: "I think people need friends for support you and laugh together.",
+            acceptable: [
+                "i think people need friends to support them and to laugh together",
+                "i think people need friends to support them and laugh together",
+                "i think people need friends to support us and to laugh together",
+                "i think people need friends to support us and laugh together"
+            ],
+            displayCorrect: "I think people need friends to support them and to laugh together.",
+            explanation: "Заменяем «for support» на инфинитив цели «to support», «you» согласуем с «people» → «them» (или «us»), и добавляем «to laugh» (или «laugh»)."
+        },
+        {
+            prompt: "2. Исправь конструкцию с «гулять» и залог:",
+            wrong: "Also friends need for go walk together.",
+            acceptable: [
+                "also people need friends to go for a walk together",
+                "also people need friends for going for a walk together",
+                "also friends are needed for going for a walk together",
+                "also friends are needed to go for a walk together"
+            ],
+            displayCorrect: "Also, people need friends to go for a walk together.",
+            explanation: "Повторяем структуру «people need friends» + инфинитив цели «to go» + устойчивое выражение «for a walk»."
+        },
+        {
+            prompt: "3. Исправь порядок слов («я и мой друг») и пропущенный предлог времени:",
+            wrong: "In fact, me and my friend have known each other almost nine years.",
+            acceptable: [
+                "in fact my friend and i have known each other for almost nine years"
+            ],
+            displayCorrect: "In fact, my friend and I have known each other for almost nine years.",
+            explanation: "Подлежащее: себя ставим на второе место в форме «I» (my friend and I), а перед отрезком времени ставим предлог «for»."
+        },
+        {
+            prompt: "4. Добавь пропущенный артикль перед порядковым числительным:",
+            wrong: "We have known each other since first grade.",
+            acceptable: [
+                "we have known each other since the first grade"
+            ],
+            displayCorrect: "We have known each other since the first grade.",
+            explanation: "Перед порядковым числительным «first» в британском стандарте ОГЭ ставится определённый артикль «the»."
+        },
+        {
+            prompt: "5. Исправь формы глаголов после «enjoy» и порядок слов с «a lot»:",
+            wrong: "To be honest, I enjoy go to the cinema and a lot of talk together with my friend.",
+            acceptable: [
+                "to be honest i enjoy going to the cinema and talking a lot with my friend",
+                "to be honest i enjoy going to the cinema and talking a lot together with my friend"
+            ],
+            displayCorrect: "To be honest, I enjoy going to the cinema and talking a lot with my friend.",
+            explanation: "После «enjoy» ставим герундий («going», «talking»), а наречие «a lot» переносим после глагола («talking a lot»)."
+        },
+        {
+            prompt: "6. Добавь дополнение после глагола «support» и исправь число существительного:",
+            wrong: "Friends always support in difficult situation.",
+            acceptable: [
+                "friends always support each other in difficult situations",
+                "friends always support us in difficult situations",
+                "friends always support you in difficult situations",
+                "friends always support people in difficult situations"
+            ],
+            displayCorrect: "Friends always support each other in difficult situations.",
+            explanation: "Переходный глагол «support» требует дополнения («each other» / «us»), а исчисляемое «situation» без артикля ставим во множественное число («situations»)."
+        }
+    ];
+
+    function switchTab(tabIndex) {
+        document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', idx + 1 === tabIndex);
+        });
+        document.querySelectorAll('.section').forEach((sec, idx) => {
+            sec.classList.toggle('active', idx + 1 === tabIndex);
+        });
+    }
+
+    function renderSelectExercise(data, containerId, prefix) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = data.map((item, idx) => {
+            const optsHtml = item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+            return `
+                <div class="task-item" id="${prefix}-item-${idx}">
+                    <div class="sentence">
+                        ${item.before}
+                        <select id="${prefix}-select-${idx}">
+                            <option value="">-- выбери --</option>
+                            ${optsHtml}
+                        </select>
+                        ${item.after}
+                    </div>
+                    <div class="feedback" id="${prefix}-fb-${idx}"></div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderInputExercise(data, containerId, prefix) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = data.map((item, idx) => {
+            return `
+                <div class="task-item" id="${prefix}-item-${idx}">
+                    <div class="sentence">
+                        ${item.before}
+                        <input type="text" id="${prefix}-input-${idx}" placeholder="впиши ответ..." autocomplete="off">
+                        <span class="hint">${item.hint}</span>
+                        ${item.after}
+                    </div>
+                    <div class="feedback" id="${prefix}-fb-${idx}"></div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderSentenceExercise(data, containerId, prefix) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = data.map((item, idx) => {
+            return `
+                <div class="task-item" id="${prefix}-item-${idx}">
+                    <div class="sentence">
+                        <div><strong>${item.prompt}</strong></div>
+                        <span class="err-quote">✗ ${item.wrong}</span>
+                        <input type="text" class="full-line" id="${prefix}-input-${idx}" placeholder="Напечатай исправленное предложение..." autocomplete="off">
+                    </div>
+                    <div class="feedback" id="${prefix}-fb-${idx}"></div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function checkSelectExercise(data, prefix, scoreId) {
+        let score = 0;
+        data.forEach((item, idx) => {
+            const box = document.getElementById(`${prefix}-item-${idx}`);
+            const select = document.getElementById(`${prefix}-select-${idx}`);
+            const fb = document.getElementById(`${prefix}-fb-${idx}`);
+            const userVal = select.value;
+
+            box.classList.remove('correct', 'incorrect');
+            if (userVal === item.answer) {
+                score++;
+                box.classList.add('correct');
+                fb.textContent = `✓ Верно! ${item.explanation}`;
+            } else {
+                box.classList.add('incorrect');
+                fb.textContent = `✗ Ошибка. Правильный вариант: «${item.answer}». ${item.explanation}`;
+            }
+        });
+        document.getElementById(scoreId).textContent = `Результат: ${score} / ${data.length}`;
+    }
+
+    function resetSelectExercise(data, prefix, scoreId) {
+        data.forEach((_, idx) => {
+            const box = document.getElementById(`${prefix}-item-${idx}`);
+            const select = document.getElementById(`${prefix}-select-${idx}`);
+            const fb = document.getElementById(`${prefix}-fb-${idx}`);
+            box.classList.remove('correct', 'incorrect');
+            select.value = "";
+            fb.textContent = "";
+        });
+        document.getElementById(scoreId).textContent = `Результат: 0 / ${data.length}`;
+    }
+
+    function checkEx1() { checkSelectExercise(ex1Data, 'ex1', 'score-1'); }
+    function resetEx1() { resetSelectExercise(ex1Data, 'ex1', 'score-1'); }
+
+    function checkEx2() { checkSelectExercise(ex2Data, 'ex2', 'score-2'); }
+    function resetEx2() { resetSelectExercise(ex2Data, 'ex2', 'score-2'); }
+
+    function checkEx3() { checkSelectExercise(ex3Data, 'ex3', 'score-3'); }
+    function resetEx3() { resetSelectExercise(ex3Data, 'ex3', 'score-3'); }
+
+    function checkEx4() {
+        let score = 0;
+        ex4Data.forEach((item, idx) => {
+            const box = document.getElementById(`ex4-item-${idx}`);
+            const input = document.getElementById(`ex4-input-${idx}`);
+            const fb = document.getElementById(`ex4-fb-${idx}`);
+            const userVal = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+
+            box.classList.remove('correct', 'incorrect');
+            if (item.answers.includes(userVal)) {
+                score++;
+                box.classList.add('correct');
+                fb.textContent = `✓ Отлично! ${item.explanation}`;
+            } else {
+                box.classList.add('incorrect');
+                const displayAns = item.answers[0].replace(/i/g, 'I');
+                fb.textContent = `✗ Ошибка. Правильный ответ: «${displayAns}». ${item.explanation}`;
+            }
+        });
+        document.getElementById('score-4').textContent = `Результат: ${score} / ${ex4Data.length}`;
+    }
+
+    function resetEx4() {
+        ex4Data.forEach((_, idx) => {
+            const box = document.getElementById(`ex4-item-${idx}`);
+            const input = document.getElementById(`ex4-input-${idx}`);
+            const fb = document.getElementById(`ex4-fb-${idx}`);
+            box.classList.remove('correct', 'incorrect');
+            input.value = "";
+            fb.textContent = "";
+        });
+        document.getElementById('score-4').textContent = `Результат: 0 / ${ex4Data.length}`;
+    }
+
+    function normalizeSentence(str) {
+        return str
+            .toLowerCase()
+            .replace(/[.,!?;:]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function checkEx5() {
+        let score = 0;
+        ex5Data.forEach((item, idx) => {
+            const box = document.getElementById(`ex5-item-${idx}`);
+            const input = document.getElementById(`ex5-input-${idx}`);
+            const fb = document.getElementById(`ex5-fb-${idx}`);
+            const userClean = normalizeSentence(input.value);
+
+            box.classList.remove('correct', 'incorrect');
+            if (item.acceptable.includes(userClean)) {
+                score++;
+                box.classList.add('correct');
+                fb.textContent = `✓ Идеально! Эталон: «${item.displayCorrect}». ${item.explanation}`;
+            } else {
+                box.classList.add('incorrect');
+                fb.textContent = `✗ Есть неточность. Правильный вариант: «${item.displayCorrect}». ${item.explanation}`;
+            }
+        });
+        document.getElementById('score-5').textContent = `Результат: ${score} / ${ex5Data.length}`;
+    }
+
+    function resetEx5() {
+        ex5Data.forEach((_, idx) => {
+            const box = document.getElementById(`ex5-item-${idx}`);
+            const input = document.getElementById(`ex5-input-${idx}`);
+            const fb = document.getElementById(`ex5-fb-${idx}`);
+            box.classList.remove('correct', 'incorrect');
+            input.value = "";
+            fb.textContent = "";
+        });
+        document.getElementById('score-5').textContent = `Результат: 0 / ${ex5Data.length}`;
+    }
+
+    renderSelectExercise(ex1Data, 'ex1-list', 'ex1');
+    renderSelectExercise(ex2Data, 'ex2-list', 'ex2');
+    renderSelectExercise(ex3Data, 'ex3-list', 'ex3');
+    renderInputExercise(ex4Data, 'ex4-list', 'ex4');
+    renderSentenceExercise(ex5Data, 'ex5-list', 'ex5');
+</script>
+</body>
+</html>
